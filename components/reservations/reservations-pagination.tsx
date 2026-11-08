@@ -10,7 +10,7 @@ type ReservationsPaginationProps = {
 };
 
 function buildHref(page: number, search?: string, status?: string) {
-  const params = new URLSearchParams();
+  const params = new URLSearchParams({ view: 'liste' });
   if (search) params.set('q', search);
   if (status) params.set('status', status);
   if (page > 1) params.set('page', String(page));

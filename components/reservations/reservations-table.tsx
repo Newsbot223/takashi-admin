@@ -52,7 +52,7 @@ export function ReservationsTable({ reservations, search, status }: Reservations
             <div className="space-y-2">
               <p>Nichts gefunden</p>
               <Button asChild variant="outline" size="sm">
-                <a href="/reservations">Filter zurücksetzen</a>
+                <a href="/reservations?view=liste">Filter zurücksetzen</a>
               </Button>
             </div>
           ) : (

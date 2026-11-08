@@ -22,6 +22,12 @@ export function toFriendlyReservationError(rawMessage: string): string {
   if (message.includes('persons must be')) {
     return 'Die Anzahl der Gäste muss größer als null sein.';
   }
+  if (message.includes('invalid table plan')) {
+    return 'Tischplan ungültig: Plätze 1–50, Anzahl 1–200.';
+  }
+  if (message.includes('name or phone is required')) {
+    return 'Bitte Name oder Telefonnummer eingeben.';
+  }
   if (message.includes('is already')) {
     return 'Die Reservierung hat diesen Status bereits.';
   }

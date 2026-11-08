@@ -9,7 +9,7 @@ type ReservationsSortToggleProps = {
 };
 
 function buildHref(nextSort: 'asc' | 'desc', search?: string, status?: string) {
-  const params = new URLSearchParams();
+  const params = new URLSearchParams({ view: 'liste' });
   if (search) params.set('q', search);
   if (status) params.set('status', status);
   if (nextSort !== 'asc') params.set('sort', nextSort);
