@@ -31,6 +31,21 @@ export const RESERVATION_HOURS: Windows = RESTAURANT_NAME.toLowerCase().includes
   ? MIRA_HOURS
   : TAKASHI_HOURS;
 
+/** Sondertage (Feiertage / zusätzliche Öffnungstage), gelten vor den Wochentagszeiten.
+ *  [] = geschlossen. Identisch mit RES_SPECIAL auf der Website. */
+export const SPECIAL_DAYS: Record<string, [string, string][]> = {
+  '2026-12-21': [['11:00', '22:00']],
+  '2026-12-28': [['11:00', '22:00']],
+  '2026-12-24': [],
+  '2027-01-01': [],
+};
+
+/** Zeitfenster eines Datums: Sondertag oder normaler Wochentag. */
+export function windowsForDate(isoDate: string): [string, string][] {
+  if (Object.prototype.hasOwnProperty.call(SPECIAL_DAYS, isoDate)) return SPECIAL_DAYS[isoDate];
+  return RESERVATION_HOURS[weekdayOf(isoDate)] ?? [];
+}
+
 export const SLOT_STEP_MINUTES = 30;
 /** Ab dieser Uhrzeit zählt eine Reservierung als „Abend“. */
 export const EVENING_FROM = '16:00';
@@ -52,12 +67,12 @@ export function weekdayOf(isoDate: string): number {
 }
 
 export function isClosedDay(isoDate: string): boolean {
-  return (RESERVATION_HOURS[weekdayOf(isoDate)] ?? []).length === 0;
+  return windowsForDate(isoDate).length === 0;
 }
 
 /** Alle Reservierungs-Uhrzeiten eines Tages (letzter Slot 30 Min. vor Schluss, wie auf der Website). */
 export function slotsForDate(isoDate: string): string[] {
-  const windows = RESERVATION_HOURS[weekdayOf(isoDate)] ?? [];
+  const windows = windowsForDate(isoDate);
   const slots: string[] = [];
   for (const [from, to] of windows) {
     for (let t = toMinutes(from); t <= toMinutes(to) - 30; t += SLOT_STEP_MINUTES) {
