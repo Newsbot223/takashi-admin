@@ -34,8 +34,8 @@ export const RESERVATION_HOURS: Windows = RESTAURANT_NAME.toLowerCase().includes
 /** Sondertage (Feiertage / zusätzliche Öffnungstage), gelten vor den Wochentagszeiten.
  *  [] = geschlossen. Identisch mit RES_SPECIAL auf der Website. */
 export const SPECIAL_DAYS: Record<string, [string, string][]> = {
-  '2026-12-21': [['11:00', '22:00']],
-  '2026-12-28': [['11:00', '22:00']],
+  '2026-12-21': [['12:00', '22:00']],
+  '2026-12-28': [['12:00', '22:00']],
   '2026-12-24': [],
   '2026-12-25': [],
   '2027-01-01': [],
